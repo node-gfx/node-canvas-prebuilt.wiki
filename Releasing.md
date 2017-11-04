@@ -1,5 +1,3 @@
-# Releasing
-
 To build a new release, first create a new GitHub release by creating a tag (e.g. `v2.0.0-alpha.1`) and then use **Draft a new release** and publish a release of the same name. The commit that the tag points to doesn't matter since releases are only for hosting binaries.
 
 Next, CI must have three environment variables set:
