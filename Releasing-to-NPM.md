@@ -1,1 +1,1 @@
-After you [[release the binaries|Releasing Binaries]], a new `canvas-prebuilt` must be published. Do that by executing `prerelease.sh` and checking if any changes were made to node-canvas's `package.json` (if there were changes, copy them). Then bump the version and `npm publish`.
+After you [[release the binaries|Releasing Binaries]], a new `canvas-prebuilt` must be published. Do that by executing `prepublish.sh` and checking if any changes were made to node-canvas's `package.json` (if there were changes, copy them). Then bump the version and `npm publish`.
