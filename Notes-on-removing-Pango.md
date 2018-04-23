@@ -1,5 +1,7 @@
 Pango depends on glib, gojbject, gthread, and fontconfig, and bundles libpangoft2 and libpangocairo. It may be too high-level for canvas, since it only needs to draw one line of text.
 
+Removing Pango also removes a large layer of code, so we might see real performance improvements.
+
 Switching to calling HarfBuzz directly would make glyph layout the same on all platforms. It _might_ even make the rasterization look the same on all platforms, but I don't know enough about what FreeType does to say for sure.
 
 We lose a few things by ditching Pango, though
