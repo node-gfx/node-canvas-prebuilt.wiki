@@ -1,0 +1,5 @@
+Pango depends on glib, gojbject, gthread, and fontconfig, and bundles libpangoft2 and libpangocairo. It may be too high-level for canvas, since it only needs to draw one line of text.
+
+Switching to calling HarfBuzz directly would make glyph layout the same on all platforms. It _might_ even make the rasterization look the same on all platforms, but I don't know enough about what FreeType does to say for sure.
+
+The biggest thing we would lose from Pango is **font selection and fallback fonts**. This will take a decent amount of code, but will also make the way `Canvas.registerFont` works a **lot** less hacky. [Here is how](https://github.com/devongovett/font-manager/tree/master/src) font selection can be done on each platform. I think we should initialize every file found on the system with FreeType and do font selection internally so that works the same across platforms. Need to look and find out if this is what browsers do.
