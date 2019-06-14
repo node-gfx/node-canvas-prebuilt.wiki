@@ -30,10 +30,10 @@ https.get("https://nodejs.org/dist/index.json", res => {
         const latest = new Map();
         for (const release of parsed) {
             if (!latest.has(release.modules)) {
-                latest.set(release.modules, release.version);
+                latest.set(release.modules, release.version.slice(1));
             }
         }
-        console.log(...latest.values());
+        console.log(`"${[...latest.values()].join(' ')}"`);
     });
 });
 ```
